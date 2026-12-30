@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-bone: #FBF9F6;
+  --color-parchment: #F6F2EC;
+  --color-linen: #EFEAE2;
+  --color-hairline: #EAE4DC;
+  --color-ink: #2B241D;
+  --color-ink-muted: #5C5248;
+  --color-ink-subtle: #8A7E72;
+
+  --color-terracotta: #B85A38;
+  --color-ochre: #C88338;
+  --color-sage: #6E7D62;
+  --color-forest: #2F3E32;
+}
+
+@layer base {
+  html {
+    background-color: #FBF9F6;
+    color: #2B241D;
+    font-family: var(--font-sans);
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #FBF9F6;
+    background-image:
+      radial-gradient(ellipse 70% 40% at 15% 0%, rgba(184, 90, 56, 0.03), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 88% 8%, rgba(110, 125, 98, 0.04), transparent 70%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm understated scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F2EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CFC3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4B8A8;
+}
+
+/* Suppress Recharts click focus border */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+/* Smooth editorial page & drawer transitions (uses transform: none at end so fixed modals aren't trapped) */
+@keyframes fg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fg-fade-up {
+  animation: fg-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fg-slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-fg-slide-in {
+  animation: fg-slide-in-right 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes doodle-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+.animate-doodle-wave {
+  transform-origin: 82px 70px;
+  animation: doodle-wave 2.6s ease-in-out infinite;
+}
+
+/* Tactile paper card surface */
+.fg-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE4DC;
+  box-shadow: 0 1px 3px rgba(43, 36, 29, 0.05);
+}
+
+.fg-card-hover {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.fg-card-hover:hover {
+  border-color: #D8CFC3;
+  box-shadow: 0 4px 14px -4px rgba(43, 36, 29, 0.08), 0 1px 3px rgba(43, 36, 29, 0.04);
+}
+
+/* Editorial Sports Science Print / PDF Report Styling */
+@page {
+  margin: 14mm;
+  size: auto;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #2B231D !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #formguard-debrief-report,
+  #formguard-debrief-report * {
+    visibility: visible;
+  }
+
+  #formguard-debrief-report {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
